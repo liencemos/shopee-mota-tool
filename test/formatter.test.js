@@ -64,6 +64,9 @@ assert.ok(!/[<>]/.test(wrapped) && /Dòng 1\n/.test(wrapped) && wrapped.includes
 const blocks = F.format('<aside>Chất liệu thép</aside>Không ngâm nước');
 assert.ok(blocks.includes('thép\n'), 'aside closes a line: ' + blocks);
 
+const bool = F.format('<ol reversed><li>Một</li></ol><div itemscope class="x">Hai</div>');
+assert.ok(!/[<>]/.test(bool) && bool.includes('Một') && bool.includes('Hai'), 'boolean attrs stripped: ' + bool);
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
