@@ -9,7 +9,7 @@ Tool chạy trên trình duyệt: dán mô tả thô → tự thêm tiêu đề 
 - Icon theo ngữ cảnh: thông số (🏷️ 📏 ⚖️ 📐 ⚡), màu sắc (🔴 🟡 🔵 🟢 ⚫ ⚪), ưu điểm (✅), bước hướng dẫn (1️⃣ 2️⃣ 3️⃣).
 - Dọn text: bỏ `-`, `*`, `--`, dấu `:` / `.` thừa ở cuối, chuẩn hoá `190\*130\*36mm` → `190 x 130 x 36mm`, viết hoa chữ đầu.
 - Chế độ **TikTok Shop**: TikTok Shop xóa emoji màu khi lưu mô tả, nên chế độ này chỉ dùng ký hiệu đơn giản (✓ ➤ ◆ ★ • ※ ─) và bỏ mọi emoji còn sót trong nội dung.
-- 3 phong cách (Nổi bật / Tối giản / Dễ thương), 5 kiểu tiêu đề, phần cam kết shop (nút "Điền mẫu cam kết"; chữ "Shopee" / "TikTok Shop" tự đổi theo sàn đã chọn), hashtag (nút "Tự tạo hashtag" lấy từ tên sản phẩm, mã sản phẩm và cụm từ lặp lại trong mô tả, bỏ dấu tiếng Việt).
+- 3 phong cách (Nổi bật / Tối giản / Dễ thương), 5 kiểu tiêu đề, phần cam kết shop (nút "Điền mẫu cam kết"; ghi `[shop]`, "Shopee" hoặc "TikTok Shop" sẽ tự đổi thành tên sàn đã chọn), hashtag (nút "Tự tạo hashtag" lấy từ tên sản phẩm, mã sản phẩm và cụm từ lặp lại trong mô tả, bỏ dấu tiếng Việt).
 - Xem trước như trên app, đếm ký tự (giới hạn 3000) và hashtag (tối đa 18).
 - Chạy 100% trên trình duyệt, tự lưu tùy chọn.
 

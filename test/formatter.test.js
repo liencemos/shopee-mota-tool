@@ -77,6 +77,9 @@ assert.ok(F.format('- a', { platform: 'tiktok', hashtags: 'combo➕qua' }).endsW
 
 assert.ok(F.format('- a', { platform: 'tiktok', footer: '- Đổi trả theo chính sách Shopee' }).includes('chính sách TikTok Shop'), 'tiktok footer names TikTok Shop');
 assert.ok(F.format('- a', { platform: 'shopee', footer: '- Đổi trả theo chính sách Tiktok Shop' }).includes('chính sách Shopee'), 'shopee footer names Shopee');
+assert.ok(F.format('- a', { platform: 'tiktok', footer: '- Đổi trả theo chính sách [shop]' }).includes('chính sách TikTok Shop'), '[shop] -> TikTok Shop');
+assert.ok(F.format('- a', { platform: 'shopee', footer: '- Đổi trả theo chính sách [shop]\n- Chat với shop' }).includes('chính sách Shopee'), '[shop] -> Shopee');
+assert.ok(F.format('- a', { footer: '- Chat với shop' }).includes('Chat với shop'), 'plain shop word kept');
 assert.ok(F.format('Mua trên Shopee', { platform: 'tiktok' }).includes('Shopee'), 'body text not localized');
 assert.strictEqual(F.format('Hướng dẫn\n1️⃣ Mở hộp\n2️⃣ Lắp pin', { platform: 'tiktok', headingStyle: 'simple' }), '◆ HƯỚNG DẪN\n1. Mở hộp\n2. Lắp pin');
 

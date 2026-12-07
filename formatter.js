@@ -103,7 +103,7 @@
   };
 
   const PLATFORM_NAMES = { shopee: 'Shopee', tiktok: 'TikTok Shop' };
-  const PLATFORM_RE = /tik\s*tok(?:\s*shop)?|shopee/giu;
+  const PLATFORM_RE = /\[(?:shop|sàn|san)\]|tik\s*tok(?:\s*shop)?|shopee/giu;
   function localizePlatform(text, platform) {
     return text.replace(PLATFORM_RE, PLATFORM_NAMES[platform] || PLATFORM_NAMES.shopee);
   }
