@@ -56,6 +56,11 @@ assert.ok(!/[<>]/.test(fig) && fig.includes('Kìm bấm cos'), 'figure stripped:
 const attrs = F.format('<p title="dòng 1\ndòng 2" data-mô-tả="x">Bền đẹp</p>');
 assert.ok(!/[<>]/.test(attrs) && attrs.includes('Bền đẹp'), 'multiline/accented attrs stripped: ' + attrs);
 
+const cmp = F.format('Điều kiện A<B và C>D');
+assert.ok(cmp.includes('A<B và C>D'), 'comparison kept: ' + cmp);
+const wrapped = F.format('Dòng 1<br\n  class="x">Dòng 2<ul><li\n class="y">Một</li></ul>');
+assert.ok(!/[<>]/.test(wrapped) && /Dòng 1\n/.test(wrapped) && wrapped.includes('Một'), 'wrapped tags stripped: ' + wrapped);
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });

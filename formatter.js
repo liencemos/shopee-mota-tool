@@ -142,7 +142,7 @@
   }
 
   const HTML_TAG = '(?:a|b|i|u|s|em|strong|span|font|small|big|mark|sup|sub|p|div|section|article|header|footer|blockquote|pre|br|hr|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|img|center|figure|figcaption|picture|source|nav|main|aside|caption|dl|dt|dd|code|del|ins|cite|q|label)';
-  const HTML_ATTRS = '(?:[ \\t]+[^\\s"\'<>/=]+(?:[ \\t]*=[ \\t]*(?:"[^"]*"|\'[^\']*\'|[^\\s"\'<>]+))?)*[ \\t]*\\/?';
+  const HTML_ATTRS = '(?:\\s+[^\\s"\'<>/=]+\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s"\'<>]+))*\\s*\\/?';
   const tagRe = (names, close) => new RegExp('<' + (close ? '\\/' : '') + names + '(?=[\\s/>])' + (close ? '\\s*' : HTML_ATTRS) + '>', 'gi');
   const BR_RE = tagRe('br', false);
   const LI_RE = new RegExp('\\s*' + tagRe('li', false).source, 'gi');
