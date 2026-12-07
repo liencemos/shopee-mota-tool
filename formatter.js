@@ -141,9 +141,23 @@
     return (s.match(/\p{L}{2,}/gu) || []).length >= 2;
   }
 
+  function stripHtml(s) {
+    return s
+      .replace(/<\s*br\s*\/?>/gi, '\n')
+      .replace(/<\s*li[^>]*>/gi, '\n- ')
+      .replace(/<\s*\/\s*(p|div|li|h[1-6]|tr|ul|ol)\s*>/gi, '\n')
+      .replace(/<\/?[a-z][^>]*>/gi, '')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/gi, '&');
+  }
+
   function preprocess(raw) {
     let pendingGap = false;
-    const lines = String(raw || '')
+    const lines = stripHtml(String(raw || ''))
       .normalize('NFC')
       .replace(/\r\n?/g, '\n')
       .replace(/[\u00A0\u2007\u202F\u200B]/g, ' ')
@@ -278,7 +292,7 @@
     const pushBlank = () => { if (out.length && out[out.length - 1] !== '') out.push(''); };
 
     if (o.title && o.title.trim()) {
-      const t = cleanText(o.title).toLocaleUpperCase('vi');
+      const t = cleanText(stripHtml(o.title)).toLocaleUpperCase('vi');
       out.push(th.title[0] + ' ' + t + ' ' + th.title[1]);
       out.push('');
     }

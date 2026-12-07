@@ -39,6 +39,10 @@ const numHead = F.format('Ưu điểm\n- Bền\n\n3 bước lắp đặt\n- Mở
 assert.ok(numHead.includes('🔶 3 BƯỚC LẮP ĐẶT'), 'number-initial heading');
 assert.ok(numHead.includes('"COMBO" TIẾT KIỆM'), 'quote-initial heading');
 
+const html = F.format('Ưu điểm<br><b>Bền</b> &amp; đẹp\n! <b>Marker QA</b>\n<ul><li>Một</li><li>Hai</li></ul>');
+assert.ok(!/<[a-z\/][^>]*>/i.test(html), 'html stripped: ' + html);
+assert.ok(html.includes('Bền & đẹp') && html.includes('Marker QA') && html.includes(' Hai'), 'html text kept');
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
