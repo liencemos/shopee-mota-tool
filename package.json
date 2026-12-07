@@ -1,0 +1,7 @@
+{
+  "name": "shopee-mota-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trang trí mô tả sản phẩm Shopee bằng text + icon",
+  "scripts": { "test": "node test/formatter.test.js" }
+}

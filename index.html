@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang trí mô tả sản phẩm Shopee (text + icon)</title>
+  <meta name="description" content="Dán mô tả thô, tool tự tạo tiêu đề, icon, điểm nhấn cho mô tả sản phẩm Shopee. Không dùng HTML, chỉ text và emoji.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>🛍️ Trang trí mô tả Shopee</h1>
+    <p>Dán mô tả thô → tool tự thêm tiêu đề, icon, điểm nhấn. Kết quả chỉ là <b>text + icon</b>, copy dán thẳng vào ô mô tả Shopee.</p>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1. Mô tả gốc</h2>
+        <div class="btns">
+          <button type="button" id="btnSample" class="ghost">Ví dụ mẫu</button>
+          <button type="button" id="btnClear" class="ghost">Xóa</button>
+        </div>
+      </div>
+      <textarea id="input" spellcheck="false" placeholder="Dán mô tả sản phẩm vào đây...&#10;&#10;Mẹo:&#10;# Tiêu đề  → ép thành tiêu đề mục&#10;! Dòng     → ép thành đoạn văn&#10;Dòng bắt đầu bằng icon có sẵn sẽ được giữ nguyên icon"></textarea>
+
+      <details class="options" open>
+        <summary>⚙️ Tùy chọn</summary>
+        <div class="opt-grid">
+          <label>Phong cách
+            <select id="theme">
+              <option value="emoji">Nổi bật (emoji màu)</option>
+              <option value="symbol">Tối giản (ký hiệu ✔ ➤ ■)</option>
+              <option value="cute">Dễ thương (🌸 💕 🎀)</option>
+            </select>
+          </label>
+          <label>Kiểu tiêu đề mục
+            <select id="headingStyle">
+              <option value="line">Kẻ trên + dưới ━━━</option>
+              <option value="underline">Kẻ dưới</option>
+              <option value="bracket">Ngoặc 【 】</option>
+              <option value="star">Icon 2 bên ✨ ✨</option>
+              <option value="simple">Đơn giản</option>
+            </select>
+          </label>
+          <label>Icon dòng liệt kê
+            <input id="bulletOverride" type="text" maxlength="4" placeholder="Tự động">
+          </label>
+          <label>Tên sản phẩm (dòng đầu)
+            <input id="title" type="text" placeholder="VD: Kìm bấm cos HSC8 6-4A">
+          </label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="uppercaseHeadings" checked> VIẾT HOA tiêu đề</label>
+          <label><input type="checkbox" id="colorIcons" checked> Icon theo màu (🔴🟡⚫)</label>
+          <label><input type="checkbox" id="smartIcons" checked> Icon thông số (📏⚖️🏷️)</label>
+          <label><input type="checkbox" id="keepIcons" checked> Giữ icon có sẵn</label>
+        </div>
+        <label class="block">Phần cuối (cam kết shop) — để trống nếu không cần
+          <textarea id="footer" rows="5" spellcheck="false"></textarea>
+        </label>
+        <label class="block">Hashtag (cách nhau bởi dấu cách hoặc dấu phẩy, Shopee tối đa 18)
+          <input id="hashtags" type="text" placeholder="kimbamcos dungcusuachua dodien">
+        </label>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2. Kết quả</h2>
+        <div class="btns">
+          <button type="button" id="btnCopy" class="primary">📋 Copy</button>
+          <button type="button" id="btnDownload" class="ghost">Tải .txt</button>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-view="phone">📱 Xem như trên app</button>
+        <button type="button" class="tab" data-view="text">✏️ Sửa text</button>
+      </div>
+      <div id="viewPhone" class="phone"><div class="phone-screen"><div class="phone-title">Mô tả sản phẩm</div><pre id="preview"></pre></div></div>
+      <textarea id="output" class="hidden" spellcheck="false"></textarea>
+      <p id="stats" class="stats"></p>
+    </section>
+  </main>
+
+  <footer class="foot">Chạy hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu. Tùy chọn được lưu tự động.</footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="formatter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
