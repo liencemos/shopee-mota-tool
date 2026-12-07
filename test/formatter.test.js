@@ -77,6 +77,9 @@ assert.ok(F.format('- a', { platform: 'tiktok', hashtags: 'combo➕qua' }).endsW
 
 assert.ok(F.format('- a', { platform: 'tiktok', footer: '- Đổi trả theo chính sách Shopee' }).includes('chính sách TikTok Shop'), 'tiktok footer names TikTok Shop');
 assert.ok(F.format('- a', { platform: 'shopee', footer: '- Đổi trả theo chính sách Tiktok Shop' }).includes('chính sách Shopee'), 'shopee footer names Shopee');
+assert.ok(F.format('- a', { platform: 'tiktok', footer: '- Đổi trả theo chính sách [shop]' }).includes('chính sách TikTok Shop'), '[shop] -> TikTok Shop');
+assert.ok(F.format('- a', { platform: 'shopee', footer: '- Đổi trả theo chính sách [shop]\n- Chat với shop' }).includes('chính sách Shopee'), '[shop] -> Shopee');
+assert.ok(F.format('- a', { footer: '- Chat với shop' }).includes('Chat với shop'), 'plain shop word kept');
 assert.ok(F.format('Mua trên Shopee', { platform: 'tiktok' }).includes('Shopee'), 'body text not localized');
 assert.strictEqual(F.format('Hướng dẫn\n1️⃣ Mở hộp\n2️⃣ Lắp pin', { platform: 'tiktok', headingStyle: 'simple' }), '◆ HƯỚNG DẪN\n1. Mở hộp\n2. Lắp pin');
 
@@ -84,5 +87,11 @@ const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingSty
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
 assert.ok(kvNext.includes('🎨 Màu: đỏ'), 'kv line not merged into colon line');
+const sugg = F.suggestHashtags(sample, '');
+assert.deepStrictEqual(sugg.slice(0, 4), ['kimbamcos', 'kimbam', 'hsc8', 'daucos'], 'hashtags from name + code + repeated phrase');
+assert.ok(sugg.includes('genconhiet') && !sugg.includes('xanhlacay'), 'hashtags skip color words');
+assert.ok(sugg.length <= 10 && sugg.every((t) => /^[a-z0-9]+$/.test(t)), 'hashtags ascii, max 10');
+assert.deepStrictEqual(F.suggestHashtags('', 'Áo thun nam'), ['aothunnam', 'aothun'], 'hashtags from title');
+assert.deepStrictEqual(F.suggestHashtags('', ''), [], 'no hashtags for empty input');
 
 console.log('All tests passed');

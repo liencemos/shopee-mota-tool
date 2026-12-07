@@ -6,12 +6,18 @@
   const SAMPLE_URL = 'sample.txt';
   const DEFAULT_FOOTER = [
     'Cam kết của shop:',
-    '- Sản phẩm giống mô tả, đúng hình ảnh',
     '- Đóng gói cẩn thận, giao hàng nhanh',
-    '- Hỗ trợ đổi trả theo chính sách Shopee',
+    '- Hỗ trợ đổi trả theo chính sách [shop]',
     '! Có thắc mắc vui lòng chat với shop để được tư vấn'
   ].join('\n');
-  const OLD_DEFAULT_FOOTER = DEFAULT_FOOTER.replace('chính sách Shopee', 'chính sách của sàn');
+  const OLD_FOOTER_BASE = [
+    'Cam kết của shop:',
+    '- Sản phẩm giống mô tả, đúng hình ảnh',
+    '- Đóng gói cẩn thận, giao hàng nhanh',
+    '- Hỗ trợ đổi trả theo chính sách SÀN',
+    '! Có thắc mắc vui lòng chat với shop để được tư vấn'
+  ].join('\n');
+  const OLD_DEFAULT_FOOTERS = ['Shopee', 'của sàn'].map((s) => OLD_FOOTER_BASE.replace('SÀN', s));
   const SHOPEE_MAX = 3000;
   const HASHTAG_MAX = 18;
 
@@ -42,7 +48,7 @@
       const el = $(k);
       if (el.type === 'checkbox') el.checked = !!data[k]; else el.value = data[k];
     }
-    if ($('footer').value === OLD_DEFAULT_FOOTER) $('footer').value = DEFAULT_FOOTER;
+    if (OLD_DEFAULT_FOOTERS.includes($('footer').value)) $('footer').value = DEFAULT_FOOTER;
     return true;
   }
 
@@ -165,6 +171,24 @@
     $('input').value = '';
     render();
     $('input').focus();
+  });
+  $('btnFooter').addEventListener('click', () => {
+    if (!confirmDiscard()) return;
+    if ($('footer').value.trim() && $('footer').value !== DEFAULT_FOOTER && !confirm('Thay phần cam kết hiện tại bằng mẫu?')) return;
+    $('footer').value = DEFAULT_FOOTER;
+    render();
+  });
+  $('btnTags').addEventListener('click', () => {
+    const current = $('hashtags').value.split(/[\s,;]+/).map((t) => t.replace(/^#+/, '').trim()).filter(Boolean);
+    const room = Math.max(0, Math.min(10, HASHTAG_MAX - current.length));
+    const known = new Set(current.map((t) => t.toLowerCase()));
+    const added = F.suggestHashtags($('input').value, $('title').value, HASHTAG_MAX)
+      .filter((t) => !known.has(t)).slice(0, room);
+    if (!added.length) { toast(room ? 'Không tìm được hashtag mới từ mô tả' : 'Đã đủ ' + HASHTAG_MAX + ' hashtag'); return; }
+    if (!confirmDiscard()) return;
+    $('hashtags').value = current.concat(added).join(' ');
+    render();
+    toast('Đã thêm ' + added.length + ' hashtag');
   });
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
