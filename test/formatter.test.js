@@ -43,6 +43,13 @@ const html = F.format('Ưu điểm<br><b>Bền</b> &amp; đẹp\n! <b>Marker QA<
 assert.ok(!/<[a-z\/][^>]*>/i.test(html), 'html stripped: ' + html);
 assert.ok(html.includes('Bền & đẹp') && html.includes('Marker QA') && html.includes(' Hai'), 'html text kept');
 
+const lt = F.format('Dòng điện <10A\nĐiện áp a<b và\nChiều dài: 175mm >5');
+assert.ok(lt.includes('<10A') && lt.includes('a<b và') && lt.includes('175mm >5'), 'plain < kept: ' + lt);
+const li = F.format('Thành phần\n<ul>\n<li>Thép</li>\n<li>Nhựa</li>\n</ul>', { headingStyle: 'simple' });
+assert.ok(/Thép\n\S+ Nhựa/.test(li), 'html list stays one section: ' + li);
+const cells = F.format('Dòng 1<br class="x">Dòng 2<table><tr><td>Chiều dài</td><td>175mm</td></tr></table>');
+assert.ok(cells.includes('Dòng 1\n') && cells.includes('Chiều dài 175mm'), 'br attrs and cells separated: ' + cells);
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });

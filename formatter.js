@@ -141,12 +141,23 @@
     return (s.match(/\p{L}{2,}/gu) || []).length >= 2;
   }
 
+  const HTML_TAG = '(?:a|b|i|u|s|em|strong|span|font|small|big|mark|sup|sub|p|div|section|article|header|footer|blockquote|pre|br|hr|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|img|center)';
+  const HTML_ATTRS = '(?:\\s+[\\w:-]+(?:\\s*=\\s*(?:"[^"\\n]*"|\'[^\'\\n]*\'|[^\\s>]+))?)*\\s*\\/?';
+  const tagRe = (names, close) => new RegExp('<' + (close ? '\\/' : '') + names + '(?=[\\s/>])' + (close ? '\\s*' : HTML_ATTRS) + '>', 'gi');
+  const BR_RE = tagRe('br', false);
+  const LI_RE = new RegExp('\\s*' + tagRe('li', false).source, 'gi');
+  const CELL_END_RE = tagRe('(?:td|th)', true);
+  const BLOCK_END_RE = tagRe('(?:p|div|section|article|header|footer|blockquote|pre|h[1-6]|tr|ul|ol|table)', true);
+  const ANY_TAG_RE = new RegExp('<\\/?' + HTML_TAG + '(?=[\\s/>])' + HTML_ATTRS + '>', 'gi');
+
   function stripHtml(s) {
     return s
-      .replace(/<\s*br\s*\/?>/gi, '\n')
-      .replace(/<\s*li[^>]*>/gi, '\n- ')
-      .replace(/<\s*\/\s*(p|div|li|h[1-6]|tr|ul|ol)\s*>/gi, '\n')
-      .replace(/<\/?[a-z][^>]*>/gi, '')
+      .replace(BR_RE, '\n')
+      .replace(LI_RE, '\n- ')
+      .replace(tagRe('li', true), '')
+      .replace(CELL_END_RE, ' ')
+      .replace(BLOCK_END_RE, '\n')
+      .replace(ANY_TAG_RE, '')
       .replace(/&nbsp;/gi, ' ')
       .replace(/&lt;/gi, '<')
       .replace(/&gt;/gi, '>')
