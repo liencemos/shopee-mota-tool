@@ -35,6 +35,10 @@ assert.ok(signs.includes(' -5°C vẫn hoạt động'), 'leading minus not trea
 
 assert.ok(F.format('Ưu điểm\n- Bền\n\n-5 mA\n- Tiêu thụ thấp').includes('-5 mA'), 'measurement line not uppercased as heading');
 
+const numHead = F.format('Ưu điểm\n- Bền\n\n3 bước lắp đặt\n- Mở hộp\n- Lắp\n\n"Combo" tiết kiệm\n- Rẻ', { headingStyle: 'simple' });
+assert.ok(numHead.includes('🔶 3 BƯỚC LẮP ĐẶT'), 'number-initial heading');
+assert.ok(numHead.includes('"COMBO" TIẾT KIỆM'), 'quote-initial heading');
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });

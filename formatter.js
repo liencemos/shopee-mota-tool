@@ -136,6 +136,11 @@
     return l.length >= 6 && l.every((c) => c === c.toLocaleUpperCase('vi') && c !== c.toLocaleLowerCase('vi'));
   }
 
+  function looksLikeHeading(s) {
+    if (/^["'“‘«(\[]*\p{L}/u.test(s)) return true;
+    return (s.match(/\p{L}{2,}/gu) || []).length >= 2;
+  }
+
   function preprocess(raw) {
     let pendingGap = false;
     const lines = String(raw || '')
@@ -214,7 +219,7 @@
         else if (!kv && HEADING_END.test(text) && len <= 70) heading = true;
         else if (!kv && HEADING_START.test(text) && len <= 50) heading = true;
         else if (!kv && isAllCaps(text) && len <= 60) heading = true;
-        else if (!kv && !L.icon && /^\p{L}/u.test(text) && len <= 60 && next && (next.bullet || next.icon)) heading = true;
+        else if (!kv && !L.icon && looksLikeHeading(text) && len <= 60 && next && (next.bullet || next.icon)) heading = true;
       }
       if (heading) { push({ type: 'heading', text, icon: L.icon }); continue; }
       if (L.icon) { push({ type: 'item', text, num: L.num, icon: L.icon, explicit: true }); continue; }
