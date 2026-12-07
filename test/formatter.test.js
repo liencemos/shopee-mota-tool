@@ -75,6 +75,9 @@ assert.strictEqual(F.format('Hướng dẫn\n1. Mở hộp\n🔥 Lắp pin', { p
 assert.ok(F.format('Kích thước: 30✖️40 cm', { platform: 'tiktok' }).includes('30x40 cm'), 'tiktok keeps multiplication');
 assert.ok(F.format('- a', { platform: 'tiktok', hashtags: 'combo➕qua' }).endsWith('#combo+qua'), 'tiktok hashtag kept whole');
 
+assert.ok(F.format('- a', { platform: 'tiktok', footer: '- Đổi trả theo chính sách Shopee' }).includes('chính sách TikTok Shop'), 'tiktok footer names TikTok Shop');
+assert.ok(F.format('- a', { platform: 'shopee', footer: '- Đổi trả theo chính sách Tiktok Shop' }).includes('chính sách Shopee'), 'shopee footer names Shopee');
+assert.ok(F.format('Mua trên Shopee', { platform: 'tiktok' }).includes('Shopee'), 'body text not localized');
 assert.strictEqual(F.format('Hướng dẫn\n1️⃣ Mở hộp\n2️⃣ Lắp pin', { platform: 'tiktok', headingStyle: 'simple' }), '◆ HƯỚNG DẪN\n1. Mở hộp\n2. Lắp pin');
 
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
