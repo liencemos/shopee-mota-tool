@@ -147,7 +147,7 @@
   const BR_RE = tagRe('br', false);
   const LI_RE = new RegExp('\\s*' + tagRe('li', false).source, 'gi');
   const CELL_END_RE = tagRe('(?:td|th)', true);
-  const BLOCK_END_RE = tagRe('(?:p|div|section|article|header|footer|blockquote|pre|h[1-6]|tr|ul|ol|table|figure|figcaption|dl|dt|dd|caption)', true);
+  const BLOCK_END_RE = tagRe('(?:p|div|section|article|header|footer|blockquote|pre|h[1-6]|tr|ul|ol|table|figure|figcaption|dl|dt|dd|caption|nav|main|aside)', true);
   const ANY_TAG_RE = new RegExp('<\\/?' + HTML_TAG + '(?=[\\s/>])' + HTML_ATTRS + '>', 'gi');
 
   function stripHtml(s) {

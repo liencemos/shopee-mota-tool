@@ -61,6 +61,9 @@ assert.ok(cmp.includes('A<B và C>D'), 'comparison kept: ' + cmp);
 const wrapped = F.format('Dòng 1<br\n  class="x">Dòng 2<ul><li\n class="y">Một</li></ul>');
 assert.ok(!/[<>]/.test(wrapped) && /Dòng 1\n/.test(wrapped) && wrapped.includes('Một'), 'wrapped tags stripped: ' + wrapped);
 
+const blocks = F.format('<aside>Chất liệu thép</aside>Không ngâm nước');
+assert.ok(blocks.includes('thép\n'), 'aside closes a line: ' + blocks);
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
