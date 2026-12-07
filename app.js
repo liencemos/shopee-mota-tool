@@ -17,6 +17,7 @@
   const fields = ['input', 'theme', 'headingStyle', 'bulletOverride', 'title', 'uppercaseHeadings',
     'colorIcons', 'smartIcons', 'keepIcons', 'footer', 'hashtags'];
   let manualEdit = false;
+  let lastOpts = null;
 
   function readOpts() {
     const o = {};
@@ -34,12 +35,13 @@
   function load() {
     let data = null;
     try { data = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { data = null; }
-    if (!data) { $('footer').value = DEFAULT_FOOTER; return; }
+    if (!data) { $('footer').value = DEFAULT_FOOTER; return false; }
     for (const k of fields) {
       if (!(k in data)) continue;
       const el = $(k);
       if (el.type === 'checkbox') el.checked = !!data[k]; else el.value = data[k];
     }
+    return true;
   }
 
   function stats(text) {
@@ -67,6 +69,7 @@
 
   function render() {
     const o = readOpts();
+    lastOpts = o;
     const out = F.format(o.input, o);
     $('output').value = out;
     manualEdit = false;
@@ -127,11 +130,16 @@
     $('output').classList.toggle('hidden', view !== 'text');
   }
 
-  load();
+  const hasSaved = load();
   for (const k of fields) {
     const el = $(k);
     el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
-      if (!confirmDiscard()) return;
+      if (!confirmDiscard()) {
+        if (lastOpts) {
+          if (el.type === 'checkbox') el.checked = lastOpts[k]; else el.value = lastOpts[k];
+        }
+        return;
+      }
       render();
     });
   }
@@ -147,5 +155,5 @@
   });
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
-  if (!$('input').value) loadSample(); else render();
+  if (!hasSaved) loadSample(); else render();
 })();

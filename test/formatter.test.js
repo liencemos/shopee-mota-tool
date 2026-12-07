@@ -39,6 +39,34 @@ const numHead = F.format('Ưu điểm\n- Bền\n\n3 bước lắp đặt\n- Mở
 assert.ok(numHead.includes('🔶 3 BƯỚC LẮP ĐẶT'), 'number-initial heading');
 assert.ok(numHead.includes('"COMBO" TIẾT KIỆM'), 'quote-initial heading');
 
+const html = F.format('Ưu điểm<br><b>Bền</b> &amp; đẹp\n! <b>Marker QA</b>\n<ul><li>Một</li><li>Hai</li></ul>');
+assert.ok(!/<[a-z\/][^>]*>/i.test(html), 'html stripped: ' + html);
+assert.ok(html.includes('Bền & đẹp') && html.includes('Marker QA') && html.includes(' Hai'), 'html text kept');
+
+const lt = F.format('Dòng điện <10A\nĐiện áp a<b và\nChiều dài: 175mm >5');
+assert.ok(lt.includes('<10A') && lt.includes('a<b và') && lt.includes('175mm >5'), 'plain < kept: ' + lt);
+const li = F.format('Thành phần\n<ul>\n<li>Thép</li>\n<li>Nhựa</li>\n</ul>', { headingStyle: 'simple' });
+assert.ok(/Thép\n\S+ Nhựa/.test(li), 'html list stays one section: ' + li);
+const cells = F.format('Dòng 1<br class="x">Dòng 2<table><tr><td>Chiều dài</td><td>175mm</td></tr></table>');
+assert.ok(cells.includes('Dòng 1\n') && cells.includes('Chiều dài 175mm'), 'br attrs and cells separated: ' + cells);
+
+const fig = F.format('<figure><img src="a.jpg"><figcaption>Kìm bấm cos</figcaption></figure>');
+assert.ok(!/[<>]/.test(fig) && fig.includes('Kìm bấm cos'), 'figure stripped: ' + fig);
+
+const attrs = F.format('<p title="dòng 1\ndòng 2" data-mô-tả="x">Bền đẹp</p>');
+assert.ok(!/[<>]/.test(attrs) && attrs.includes('Bền đẹp'), 'multiline/accented attrs stripped: ' + attrs);
+
+const cmp = F.format('Điều kiện A<B và C>D');
+assert.ok(cmp.includes('A<B và C>D'), 'comparison kept: ' + cmp);
+const wrapped = F.format('Dòng 1<br\n  class="x">Dòng 2<ul><li\n class="y">Một</li></ul>');
+assert.ok(!/[<>]/.test(wrapped) && /Dòng 1\n/.test(wrapped) && wrapped.includes('Một'), 'wrapped tags stripped: ' + wrapped);
+
+const blocks = F.format('<aside>Chất liệu thép</aside>Không ngâm nước');
+assert.ok(blocks.includes('thép\n'), 'aside closes a line: ' + blocks);
+
+const bool = F.format('<ol reversed><li>Một</li></ol><div itemscope class="x">Hai</div>');
+assert.ok(!/[<>]/.test(bool) && bool.includes('Một') && bool.includes('Hai'), 'boolean attrs stripped: ' + bool);
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });

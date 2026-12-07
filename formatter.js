@@ -141,9 +141,35 @@
     return (s.match(/\p{L}{2,}/gu) || []).length >= 2;
   }
 
+  const HTML_TAG = '(?:a|b|i|u|s|em|strong|span|font|small|big|mark|sup|sub|p|div|section|article|header|footer|blockquote|pre|br|hr|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|img|center|figure|figcaption|picture|source|nav|main|aside|caption|dl|dt|dd|code|del|ins|cite|q|label)';
+  const BOOL_ATTR = '(?:reversed|itemscope|hidden|open|nowrap|async|defer|disabled|checked|selected|controls|autoplay|loop|muted|ismap|allowfullscreen|contenteditable|draggable|translate|inert)(?=[\\s/>])';
+  const HTML_ATTRS = '(?:\\s+(?:[^\\s"\'<>/=]+\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s"\'<>]+)|' + BOOL_ATTR + '))*\\s*\\/?';
+  const tagRe = (names, close) => new RegExp('<' + (close ? '\\/' : '') + names + '(?=[\\s/>])' + (close ? '\\s*' : HTML_ATTRS) + '>', 'gi');
+  const BR_RE = tagRe('br', false);
+  const LI_RE = new RegExp('\\s*' + tagRe('li', false).source, 'gi');
+  const CELL_END_RE = tagRe('(?:td|th)', true);
+  const BLOCK_END_RE = tagRe('(?:p|div|section|article|header|footer|blockquote|pre|h[1-6]|tr|ul|ol|table|figure|figcaption|dl|dt|dd|caption|nav|main|aside)', true);
+  const ANY_TAG_RE = new RegExp('<\\/?' + HTML_TAG + '(?=[\\s/>])' + HTML_ATTRS + '>', 'gi');
+
+  function stripHtml(s) {
+    return s
+      .replace(BR_RE, '\n')
+      .replace(LI_RE, '\n- ')
+      .replace(tagRe('li', true), '')
+      .replace(CELL_END_RE, ' ')
+      .replace(BLOCK_END_RE, '\n')
+      .replace(ANY_TAG_RE, '')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/gi, '&');
+  }
+
   function preprocess(raw) {
     let pendingGap = false;
-    const lines = String(raw || '')
+    const lines = stripHtml(String(raw || ''))
       .normalize('NFC')
       .replace(/\r\n?/g, '\n')
       .replace(/[\u00A0\u2007\u202F\u200B]/g, ' ')
@@ -278,7 +304,7 @@
     const pushBlank = () => { if (out.length && out[out.length - 1] !== '') out.push(''); };
 
     if (o.title && o.title.trim()) {
-      const t = cleanText(o.title).toLocaleUpperCase('vi');
+      const t = cleanText(stripHtml(o.title)).toLocaleUpperCase('vi');
       out.push(th.title[0] + ' ' + t + ' ' + th.title[1]);
       out.push('');
     }
