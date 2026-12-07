@@ -61,6 +61,10 @@
     stats(text);
   }
 
+  function confirmDiscard() {
+    return !manualEdit || confirm('Bạn đã sửa tay kết quả. Tạo lại sẽ mất phần sửa. Tiếp tục?');
+  }
+
   function render() {
     const o = readOpts();
     const out = F.format(o.input, o);
@@ -107,8 +111,12 @@
   async function loadSample() {
     let text = window.SHOPEE_SAMPLE || '';
     if (!text) {
-      try { text = await (await fetch(SAMPLE_URL)).text(); } catch (e) { text = ''; }
+      try {
+        const res = await fetch(SAMPLE_URL);
+        if (res.ok) text = await res.text();
+      } catch (e) { text = ''; }
     }
+    if (!text) { toast('Không tải được ví dụ mẫu'); return; }
     $('input').value = text;
     render();
   }
@@ -123,15 +131,20 @@
   for (const k of fields) {
     const el = $(k);
     el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
-      if (manualEdit && !confirm('Bạn đã sửa tay kết quả. Tạo lại sẽ mất phần sửa. Tiếp tục?')) return;
+      if (!confirmDiscard()) return;
       render();
     });
   }
   $('output').addEventListener('input', () => { manualEdit = true; showResult($('output').value); });
   $('btnCopy').addEventListener('click', copy);
   $('btnDownload').addEventListener('click', download);
-  $('btnSample').addEventListener('click', loadSample);
-  $('btnClear').addEventListener('click', () => { $('input').value = ''; render(); $('input').focus(); });
+  $('btnSample').addEventListener('click', () => { if (confirmDiscard()) loadSample(); });
+  $('btnClear').addEventListener('click', () => {
+    if (!confirmDiscard()) return;
+    $('input').value = '';
+    render();
+    $('input').focus();
+  });
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
   if (!$('input').value) loadSample(); else render();

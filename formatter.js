@@ -96,7 +96,7 @@
   };
 
   const LEADING_EMOJI = /^((?:[0-9#*]\uFE0F?\u20E3|[\p{Extended_Pictographic}\u2600-\u27BF\u2B00-\u2BFF\u25A0-\u25FF\u3010\u3011](?:\uFE0F|\u200D[\p{Extended_Pictographic}])*)+)\s*/u;
-  const BULLET_RE = /^(?:[-*•+–—>·●○■□▪▫◆◇★☆✓✔➤➢►▶→=~]+\s*|\d{1,2}[.)]\s+|[a-z][.)]\s+)/u;
+  const BULLET_RE = /^(?:(?![-+]\d)[-*•+–—>·●○■□▪▫◆◇★☆✓✔➤➢►▶→=~]+\s*|\d{1,2}[.)]\s+|[a-z][.)]\s+)/u;
   const NUM_RE = /^(\d{1,2})[.)]\s+/;
   const SEPARATOR_RE = /^[\s\-=_~━─┈—*.•·_+#]{3,}$/u;
   const KEYCAPS = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
@@ -164,7 +164,7 @@
         if (BULLET_RE.test(t)) { bullet = true; t = t.replace(BULLET_RE, ''); }
         const em2 = t.match(LEADING_EMOJI);
         if (em2 && !icon) { icon = em2[1]; t = t.slice(em2[0].length); }
-        t = t.replace(/^[\s\-–—]+/, '');
+        t = t.replace(/^(?:[-–—]+\s+)+/, '').trim();
         t = t.replace(/^【\s*(.*?)\s*】$/u, '$1');
         if (icon) t = t.replace(/\s*(?:[\p{Extended_Pictographic}★]\uFE0F?)+$/u, '');
         if (icon) icon = icon.replace(/\s+$/, '');
@@ -199,7 +199,8 @@
 
       if (/^\(.*\)$/u.test(text)) { push({ type: 'note', text, icon: L.icon }); continue; }
 
-      if (endsColon && next && !next.bullet && next.text.length <= 40 && !/:\s*$/.test(next.text) &&
+      if (endsColon && next && !next.bullet && !next.forced && !next.icon && next.text.length <= 40 &&
+          !/:\s*$/.test(next.text) && !splitKV(next.text) &&
           !(next2 && next2.bullet) && len <= 50) {
         push({ type: 'item', text: text.replace(/:\s*$/, '') + ': ' + next.text, icon: L.icon, explicit: false });
         i++;

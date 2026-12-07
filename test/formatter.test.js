@@ -28,4 +28,14 @@ assert.strictEqual(sym, '■ 【 ƯU ĐIỂM 】\n✔ Bền đẹp');
 const tags = F.format('- a', { hashtags: 'kim, #dungcu  dien' });
 assert.ok(tags.endsWith('#kim #dungcu #dien'));
 
+const signs = F.format('Dải nhiệt độ\n- -20°C đến 60°C\n- +84 hotline\n-5°C vẫn hoạt động');
+assert.ok(signs.includes(' -20°C đến 60°C'), 'minus kept after bullet');
+assert.ok(signs.includes(' +84 hotline'), 'plus kept');
+assert.ok(signs.includes(' -5°C vẫn hoạt động'), 'leading minus not treated as bullet');
+
+const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
+assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
+const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
+assert.ok(kvNext.includes('🎨 Màu: đỏ'), 'kv line not merged into colon line');
+
 console.log('All tests passed');
