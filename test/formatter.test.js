@@ -53,6 +53,9 @@ assert.ok(cells.includes('Dòng 1\n') && cells.includes('Chiều dài 175mm'), '
 const fig = F.format('<figure><img src="a.jpg"><figcaption>Kìm bấm cos</figcaption></figure>');
 assert.ok(!/[<>]/.test(fig) && fig.includes('Kìm bấm cos'), 'figure stripped: ' + fig);
 
+const attrs = F.format('<p title="dòng 1\ndòng 2" data-mô-tả="x">Bền đẹp</p>');
+assert.ok(!/[<>]/.test(attrs) && attrs.includes('Bền đẹp'), 'multiline/accented attrs stripped: ' + attrs);
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
