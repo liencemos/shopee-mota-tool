@@ -14,7 +14,7 @@
   const SHOPEE_MAX = 3000;
   const HASHTAG_MAX = 18;
 
-  const fields = ['input', 'theme', 'headingStyle', 'bulletOverride', 'title', 'uppercaseHeadings',
+  const fields = ['input', 'platform', 'theme', 'headingStyle', 'bulletOverride', 'title', 'uppercaseHeadings',
     'colorIcons', 'smartIcons', 'keepIcons', 'footer', 'hashtags'];
   let manualEdit = false;
   let lastOpts = null;
@@ -44,16 +44,26 @@
     return true;
   }
 
+  const isTiktok = () => $('platform').value === 'tiktok';
+
+  function updatePlatformUI() {
+    const tk = isTiktok();
+    for (const id of ['theme', 'colorIcons', 'smartIcons', 'keepIcons']) $(id).disabled = tk;
+    document.body.classList.toggle('tiktok', tk);
+  }
+
   function stats(text) {
     const n = F.countChars(text);
     const tags = F.countHashtags(text);
     const parts = [];
-    parts.push(n > SHOPEE_MAX
+    if (isTiktok()) parts.push(n + ' ký tự');
+    else parts.push(n > SHOPEE_MAX
       ? '<span class="warn">' + n + ' / ' + SHOPEE_MAX + ' ký tự — vượt giới hạn Shopee</span>'
       : n + ' / ' + SHOPEE_MAX + ' ký tự');
-    parts.push(tags > HASHTAG_MAX
+    if (!isTiktok()) parts.push(tags > HASHTAG_MAX
       ? '<span class="warn">' + tags + ' hashtag (tối đa ' + HASHTAG_MAX + ')</span>'
       : tags + ' hashtag');
+    else parts.push(tags + ' hashtag');
     parts.push(text ? text.split('\n').length + ' dòng' : '0 dòng');
     $('stats').innerHTML = parts.join(' · ');
   }
@@ -70,6 +80,7 @@
   function render() {
     const o = readOpts();
     lastOpts = o;
+    updatePlatformUI();
     const out = F.format(o.input, o);
     $('output').value = out;
     manualEdit = false;
@@ -98,7 +109,7 @@
       document.execCommand('copy');
       if (hidden) ta.classList.add('hidden');
     }
-    toast('✅ Đã copy — dán vào ô Mô tả sản phẩm trên Shopee');
+    toast('Đã copy — dán vào ô Mô tả sản phẩm trên ' + (isTiktok() ? 'TikTok Shop' : 'Shopee'));
   }
 
   function download() {
@@ -106,7 +117,7 @@
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'mo-ta-shopee.txt';
+    a.download = isTiktok() ? 'mo-ta-tiktok.txt' : 'mo-ta-shopee.txt';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

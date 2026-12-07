@@ -74,6 +74,12 @@
       feature: '✔', para: '➤', promo: '★', noteLine: '※', title: ['★', '★'], useColors: false, useKeys: false,
       keycap: false, line: '─'
     },
+    tiktok: {
+      heading: { spec: '◆', guide: '◆', note: '◆', warranty: '◆', feature: '◆', promo: '★', package: '◆', default: '◆' },
+      bullet: { intro: '★', spec: '➤', guide: '➤', note: '※', warranty: '✓', feature: '✓', promo: '★', package: '•', default: '✓' },
+      feature: '✓', para: '➤', promo: '★', noteLine: '※', title: ['★', '★'], useColors: false, useKeys: false,
+      keycap: false, line: '─'
+    },
     cute: {
       heading: { spec: '🎀', guide: '🎀', note: '🎀', warranty: '🎀', feature: '🎀', promo: '🎁', package: '🎀', default: '🎀' },
       bullet: { intro: '💖', spec: '🌸', guide: '🌷', note: '💡', warranty: '💕', feature: '💕', promo: '🎁', package: '🌼', default: '💕' },
@@ -83,6 +89,7 @@
   };
 
   const DEFAULTS = {
+    platform: 'shopee',
     theme: 'emoji',
     headingStyle: 'line',
     uppercaseHeadings: true,
@@ -290,8 +297,24 @@
     }
   }
 
+  const EMOJI_CHARS = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0E\uFE0F\u200D\u20E3]/gu;
+
+  function stripEmoji(line) {
+    return line
+      .replace(/([0-9#*])\uFE0F?\u20E3/g, '$1.')
+      .replace(EMOJI_CHARS, '')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
+  }
+
   function format(raw, opts) {
     const o = Object.assign({}, DEFAULTS, opts || {});
+    const noEmoji = o.platform === 'tiktok';
+    if (noEmoji) {
+      o.theme = 'tiktok';
+      o.keepIcons = false;
+      o.bulletOverride = stripEmoji(o.bulletOverride || '');
+    }
     const th = THEMES[o.theme] || THEMES.emoji;
     const useColors = o.colorIcons && th.useColors;
     const useKeys = o.smartIcons && th.useKeys;
@@ -370,12 +393,13 @@
       if (tags.length) { pushBlank(); out.push(tags.join(' ')); }
     }
 
-    while (out.length && out[out.length - 1] === '') out.pop();
-    return out.join('\n');
+    const lines = noEmoji ? out.map((l) => (l ? stripEmoji(l) || null : l)).filter((l) => l !== null) : out;
+    while (lines.length && lines[lines.length - 1] === '') lines.pop();
+    return lines.join('\n');
   }
 
   function countChars(s) { return [...String(s || '')].length; }
   function countHashtags(s) { return (String(s || '').match(/(^|\s)#[^\s#]+/gu) || []).length; }
 
-  return { format, countChars, countHashtags, DEFAULTS, THEMES, _internal: { preprocess, classify } };
+  return { format, countChars, countHashtags, stripEmoji, DEFAULTS, THEMES, _internal: { preprocess, classify } };
 });

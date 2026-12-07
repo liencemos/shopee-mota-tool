@@ -67,6 +67,11 @@ assert.ok(blocks.includes('thép\n'), 'aside closes a line: ' + blocks);
 const bool = F.format('<ol reversed><li>Một</li></ol><div itemscope class="x">Hai</div>');
 assert.ok(!/[<>]/.test(bool) && bool.includes('Một') && bool.includes('Hai'), 'boolean attrs stripped: ' + bool);
 
+const tk = F.format(sample, { platform: 'tiktok', title: '🔥 Kìm HSC8', footer: '- Giao nhanh 🚚', bulletOverride: '🔴' });
+assert.ok(!/[\p{Extended_Pictographic}\uFE0F\u20E3]/u.test(tk), 'tiktok has no emoji: ' + tk.match(/[\p{Extended_Pictographic}]/gu));
+assert.ok(tk.includes('◆ THÔNG SỐ KỸ THUẬT') && tk.includes('➤ Chiều dài: 175mm') && tk.includes('Giao nhanh'), 'tiktok layout: ' + tk);
+assert.strictEqual(F.format('Hướng dẫn\n1. Mở hộp\n🔥 Lắp pin', { platform: 'tiktok', headingStyle: 'simple' }), '◆ HƯỚNG DẪN\n1. Mở hộp\n➤ Lắp pin');
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
