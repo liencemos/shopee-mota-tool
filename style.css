@@ -39,3 +39,5 @@ label.block { margin-top: 10px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: rgba(0,0,0,.8); color: #fff; padding: 10px 18px; border-radius: 6px; font-size: 14px; }
 
 select:disabled, input:disabled { opacity: .5; cursor: not-allowed; }
+.mini-btns { margin-top: 6px; }
+.mini-btns button { padding: 4px 10px; font-size: 13px; }

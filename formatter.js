@@ -414,8 +414,52 @@
     return lines.join('\n');
   }
 
+  const TAG_STOP = new Set(('và các của cho có là được không khi với theo từ để dùng sử dụng bị một những này đã đang sẽ trên trong gồm bao loại màu chiếc cái đủ hộp shop sản phẩm hàng tốt rất nhiều nên thì mà cũng hay hoặc như vì nếu ra vào lên xuống tạo giúp phù hợp kích thước số lượng chiều dài cân nặng tên phạm vi thông kỹ thuật thêm phân hỗ trợ đổi trả chính sách cam kết vui lòng chat với bạn quý khách đường kính xanh lá cây dương đỏ đen vàng trắng xám tím hồng nâu cam mm cm kg g ml').split(' '));
+  function slugTag(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+  }
+  function tagWords(line) {
+    return stripEmoji(line).replace(BULLET_RE, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  }
+  const isTagWord = (t) => t.length > 1 && !/\d/.test(t) && !TAG_STOP.has(t);
+
+  function suggestHashtags(raw, title, max) {
+    const limit = max || 10;
+    const lines = stripHtml(String(raw || '')).split('\n').map((l) => l.trim()).filter(Boolean);
+    const name = (title && title.trim()) || lines[0] || '';
+    const tags = [];
+    const add = (t) => { if (t.length >= 3 && t.length <= 30 && !tags.includes(t)) tags.push(t); };
+
+    const nameWords = tagWords(name);
+    const head = [];
+    for (const t of nameWords) { if (/\d/.test(t) || (head.length && TAG_STOP.has(t))) break; if (!TAG_STOP.has(t)) head.push(t); if (head.length === 4) break; }
+    for (let n = head.length; n >= 2; n--) add(slugTag(head.slice(0, n).join('')));
+    for (const t of nameWords) if (/[a-z]/i.test(slugTag(t)) && /\d/.test(t) && t.length >= 3) { add(slugTag(t)); break; }
+
+    const counts = new Map();
+    for (const line of lines) {
+      const ws = tagWords(line);
+      for (let n = 3; n >= 2; n--) {
+        for (let i = 0; i + n <= ws.length; i++) {
+          const g = ws.slice(i, i + n);
+          if (!g.every(isTagWord)) continue;
+          const k = g.join(' ');
+          counts.set(k, (counts.get(k) || 0) + 1);
+        }
+      }
+    }
+    const grams = [...counts].filter(([, c]) => c >= 2)
+      .sort((a, b) => b[1] - a[1] || b[0].split(' ').length - a[0].split(' ').length);
+    for (const [k] of grams) {
+      if (tags.length >= limit) break;
+      const s = slugTag(k);
+      if (!tags.some((t) => t.includes(s))) add(s);
+    }
+    return tags.slice(0, limit);
+  }
+
   function countChars(s) { return [...String(s || '')].length; }
   function countHashtags(s) { return (String(s || '').match(/(^|\s)#[^\s#]+/gu) || []).length; }
 
-  return { format, countChars, countHashtags, stripEmoji, DEFAULTS, THEMES, _internal: { preprocess, classify } };
+  return { format, countChars, countHashtags, stripEmoji, suggestHashtags, DEFAULTS, THEMES, _internal: { preprocess, classify } };
 });

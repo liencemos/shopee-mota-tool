@@ -166,6 +166,24 @@
     render();
     $('input').focus();
   });
+  $('btnFooter').addEventListener('click', () => {
+    if (!confirmDiscard()) return;
+    if ($('footer').value.trim() && $('footer').value !== DEFAULT_FOOTER && !confirm('Thay phần cam kết hiện tại bằng mẫu?')) return;
+    $('footer').value = DEFAULT_FOOTER;
+    render();
+  });
+  $('btnTags').addEventListener('click', () => {
+    const current = $('hashtags').value.split(/[\s,;]+/).map((t) => t.replace(/^#+/, '').trim()).filter(Boolean);
+    const room = Math.max(0, Math.min(10, HASHTAG_MAX - current.length));
+    const known = new Set(current.map((t) => t.toLowerCase()));
+    const added = F.suggestHashtags($('input').value, $('title').value, HASHTAG_MAX)
+      .filter((t) => !known.has(t)).slice(0, room);
+    if (!added.length) { toast(room ? 'Không tìm được hashtag mới từ mô tả' : 'Đã đủ ' + HASHTAG_MAX + ' hashtag'); return; }
+    if (!confirmDiscard()) return;
+    $('hashtags').value = current.concat(added).join(' ');
+    render();
+    toast('Đã thêm ' + added.length + ' hashtag');
+  });
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
   if (!hasSaved) loadSample(); else render();

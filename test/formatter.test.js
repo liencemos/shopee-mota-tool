@@ -84,5 +84,11 @@ const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingSty
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
 assert.ok(kvNext.includes('🎨 Màu: đỏ'), 'kv line not merged into colon line');
+const sugg = F.suggestHashtags(sample, '');
+assert.deepStrictEqual(sugg.slice(0, 4), ['kimbamcos', 'kimbam', 'hsc8', 'daucos'], 'hashtags from name + code + repeated phrase');
+assert.ok(sugg.includes('genconhiet') && !sugg.includes('xanhlacay'), 'hashtags skip color words');
+assert.ok(sugg.length <= 10 && sugg.every((t) => /^[a-z0-9]+$/.test(t)), 'hashtags ascii, max 10');
+assert.deepStrictEqual(F.suggestHashtags('', 'Áo thun nam'), ['aothunnam', 'aothun'], 'hashtags from title');
+assert.deepStrictEqual(F.suggestHashtags('', ''), [], 'no hashtags for empty input');
 
 console.log('All tests passed');
