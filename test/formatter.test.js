@@ -50,6 +50,9 @@ assert.ok(/Thép\n\S+ Nhựa/.test(li), 'html list stays one section: ' + li);
 const cells = F.format('Dòng 1<br class="x">Dòng 2<table><tr><td>Chiều dài</td><td>175mm</td></tr></table>');
 assert.ok(cells.includes('Dòng 1\n') && cells.includes('Chiều dài 175mm'), 'br attrs and cells separated: ' + cells);
 
+const fig = F.format('<figure><img src="a.jpg"><figcaption>Kìm bấm cos</figcaption></figure>');
+assert.ok(!/[<>]/.test(fig) && fig.includes('Kìm bấm cos'), 'figure stripped: ' + fig);
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });

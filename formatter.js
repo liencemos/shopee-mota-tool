@@ -141,13 +141,13 @@
     return (s.match(/\p{L}{2,}/gu) || []).length >= 2;
   }
 
-  const HTML_TAG = '(?:a|b|i|u|s|em|strong|span|font|small|big|mark|sup|sub|p|div|section|article|header|footer|blockquote|pre|br|hr|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|img|center)';
+  const HTML_TAG = '(?:a|b|i|u|s|em|strong|span|font|small|big|mark|sup|sub|p|div|section|article|header|footer|blockquote|pre|br|hr|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|img|center|figure|figcaption|picture|source|nav|main|aside|caption|dl|dt|dd|code|del|ins|cite|q|label)';
   const HTML_ATTRS = '(?:\\s+[\\w:-]+(?:\\s*=\\s*(?:"[^"\\n]*"|\'[^\'\\n]*\'|[^\\s>]+))?)*\\s*\\/?';
   const tagRe = (names, close) => new RegExp('<' + (close ? '\\/' : '') + names + '(?=[\\s/>])' + (close ? '\\s*' : HTML_ATTRS) + '>', 'gi');
   const BR_RE = tagRe('br', false);
   const LI_RE = new RegExp('\\s*' + tagRe('li', false).source, 'gi');
   const CELL_END_RE = tagRe('(?:td|th)', true);
-  const BLOCK_END_RE = tagRe('(?:p|div|section|article|header|footer|blockquote|pre|h[1-6]|tr|ul|ol|table)', true);
+  const BLOCK_END_RE = tagRe('(?:p|div|section|article|header|footer|blockquote|pre|h[1-6]|tr|ul|ol|table|figure|figcaption|dl|dt|dd|caption)', true);
   const ANY_TAG_RE = new RegExp('<\\/?' + HTML_TAG + '(?=[\\s/>])' + HTML_ATTRS + '>', 'gi');
 
   function stripHtml(s) {
