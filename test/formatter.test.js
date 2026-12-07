@@ -33,6 +33,8 @@ assert.ok(signs.includes(' -20°C đến 60°C'), 'minus kept after bullet');
 assert.ok(signs.includes(' +84 hotline'), 'plus kept');
 assert.ok(signs.includes(' -5°C vẫn hoạt động'), 'leading minus not treated as bullet');
 
+assert.ok(F.format('Ưu điểm\n- Bền\n\n-5 mA\n- Tiêu thụ thấp').includes('-5 mA'), 'measurement line not uppercased as heading');
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
