@@ -11,7 +11,7 @@
 <body>
   <header class="top">
     <h1>🛍️ Trang trí mô tả Shopee</h1>
-    <p>Dán mô tả thô → tool tự thêm tiêu đề, icon, điểm nhấn. Kết quả chỉ là <b>text + icon</b>, copy dán thẳng vào ô mô tả Shopee.</p>
+    <p>Dán mô tả thô → tool tự thêm tiêu đề, icon, điểm nhấn. Kết quả chỉ là <b>text + icon</b>, copy dán thẳng vào ô mô tả Shopee. TikTok Shop xóa emoji màu, nên chọn "Dán vào sàn: TikTok Shop" để dùng ký hiệu đơn giản.</p>
   </header>
 
   <main class="grid">
@@ -28,6 +28,12 @@
       <details class="options" open>
         <summary>⚙️ Tùy chọn</summary>
         <div class="opt-grid">
+          <label>Dán vào sàn
+            <select id="platform">
+              <option value="shopee">Shopee (emoji màu)</option>
+              <option value="tiktok">TikTok Shop (không emoji: ✓ ➤ ◆ ★)</option>
+            </select>
+          </label>
           <label>Phong cách
             <select id="theme">
               <option value="emoji">Nổi bật (emoji màu)</option>
