@@ -322,6 +322,13 @@
     const useColors = o.colorIcons && th.useColors;
     const useKeys = o.smartIcons && th.useKeys;
     const blocks = classify(preprocess(raw));
+    if (noEmoji) {
+      for (const b of blocks) {
+        if (b.type !== 'item' || b.num != null || !b.icon) continue;
+        const k = KEYCAPS.indexOf(b.icon.replace(/^([0-9])\u20E3$/, '$1\uFE0F\u20E3'));
+        if (k >= 0) b.num = k;
+      }
+    }
     const out = [];
     let section = 'intro';
     let lastType = null;

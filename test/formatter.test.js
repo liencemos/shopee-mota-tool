@@ -74,6 +74,8 @@ assert.strictEqual(F.format('Hướng dẫn\n1. Mở hộp\n🔥 Lắp pin', { p
 
 assert.ok(F.format('Kích thước: 30✖️40 cm', { platform: 'tiktok' }).includes('30 x 40 cm'), 'tiktok keeps multiplication');
 
+assert.strictEqual(F.format('Hướng dẫn\n1️⃣ Mở hộp\n2️⃣ Lắp pin', { platform: 'tiktok', headingStyle: 'simple' }), '◆ HƯỚNG DẪN\n1. Mở hộp\n2. Lắp pin');
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
