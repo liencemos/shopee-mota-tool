@@ -302,6 +302,9 @@
   function stripEmoji(line) {
     return line
       .replace(/([0-9#*])\uFE0F?\u20E3/g, '$1.')
+      .replace(/\s*\u2716\uFE0F?\s*/g, ' x ')
+      .replace(/\s*\u2795\uFE0F?\s*/g, ' + ')
+      .replace(/\s*\u2796\uFE0F?\s*/g, ' - ')
       .replace(EMOJI_CHARS, '')
       .replace(/[ \t]{2,}/g, ' ')
       .trim();

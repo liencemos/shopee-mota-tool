@@ -72,6 +72,8 @@ assert.ok(!/[\p{Extended_Pictographic}\uFE0F\u20E3]/u.test(tk), 'tiktok has no e
 assert.ok(tk.includes('◆ THÔNG SỐ KỸ THUẬT') && tk.includes('➤ Chiều dài: 175mm') && tk.includes('Giao nhanh'), 'tiktok layout: ' + tk);
 assert.strictEqual(F.format('Hướng dẫn\n1. Mở hộp\n🔥 Lắp pin', { platform: 'tiktok', headingStyle: 'simple' }), '◆ HƯỚNG DẪN\n1. Mở hộp\n➤ Lắp pin');
 
+assert.ok(F.format('Kích thước: 30✖️40 cm', { platform: 'tiktok' }).includes('30 x 40 cm'), 'tiktok keeps multiplication');
+
 const merged = F.format('Chú thích:\n# Bảo hành\n- 12 tháng', { headingStyle: 'simple' });
 assert.ok(merged.includes('🛡️ BẢO HÀNH'), 'forced heading not merged into colon line');
 const kvNext = F.format('Thông tin:\nMàu: đỏ\nNặng: 1kg', { headingStyle: 'simple' });
