@@ -8,9 +8,10 @@
     'Cam kết của shop:',
     '- Sản phẩm giống mô tả, đúng hình ảnh',
     '- Đóng gói cẩn thận, giao hàng nhanh',
-    '- Hỗ trợ đổi trả theo chính sách Shopee',
+    '- Hỗ trợ đổi trả theo chính sách của sàn',
     '! Có thắc mắc vui lòng chat với shop để được tư vấn'
   ].join('\n');
+  const OLD_DEFAULT_FOOTER = DEFAULT_FOOTER.replace('chính sách của sàn', 'chính sách Shopee');
   const SHOPEE_MAX = 3000;
   const HASHTAG_MAX = 18;
 
@@ -41,6 +42,7 @@
       const el = $(k);
       if (el.type === 'checkbox') el.checked = !!data[k]; else el.value = data[k];
     }
+    if ($('footer').value === OLD_DEFAULT_FOOTER) $('footer').value = DEFAULT_FOOTER;
     return true;
   }
 
