@@ -102,6 +102,12 @@
     hashtags: ''
   };
 
+  const PLATFORM_NAMES = { shopee: 'Shopee', tiktok: 'TikTok Shop' };
+  const PLATFORM_RE = /tik\s*tok(?:\s*shop)?|shopee/giu;
+  function localizePlatform(text, platform) {
+    return text.replace(PLATFORM_RE, PLATFORM_NAMES[platform] || PLATFORM_NAMES.shopee);
+  }
+
   const LEADING_EMOJI = /^((?:[0-9#*]\uFE0F?\u20E3|[\p{Extended_Pictographic}\u2600-\u27BF\u2B00-\u2BFF\u25A0-\u25FF\u3010\u3011](?:\uFE0F|\u200D[\p{Extended_Pictographic}])*)+)\s*/u;
   const BULLET_RE = /^(?:(?![-+]\d)[-*•+–—>·●○■□▪▫◆◇★☆✓✔➤➢►▶→=~]+\s*|\d{1,2}[.)]\s+|[a-z][.)]\s+)/u;
   const NUM_RE = /^(\d{1,2})[.)]\s+/;
@@ -389,7 +395,7 @@
     }
 
     if (o.footer && o.footer.trim()) {
-      const footerText = format(o.footer, Object.assign({}, o, { title: '', footer: '', hashtags: '' }));
+      const footerText = format(localizePlatform(o.footer, o.platform), Object.assign({}, o, { title: '', footer: '', hashtags: '' }));
       pushBlank();
       out.push(...footerText.split('\n'));
     }
