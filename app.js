@@ -6,8 +6,9 @@
   const SAMPLE_URL = 'sample.txt';
   const DEFAULT_FOOTER = [
     'Cam kết của shop:',
-    '- Đóng gói cẩn thận, giao hàng nhanh',
+    '- Được kiểm tra kỹ lưỡng trước khi giao hàng',
     '- Hỗ trợ đổi trả theo chính sách [shop]',
+    '- Giao hàng toàn quốc, đóng gói cẩn thận',
     '! Có thắc mắc vui lòng chat với shop để được tư vấn'
   ].join('\n');
   const OLD_FOOTER_BASE = [
